@@ -5,8 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Happy Birthday!</title>
-<audio controls loop src="tulus.mp3">
-</audio>
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
@@ -346,6 +344,30 @@ footer .question {
     <p>Semoga Suka Yaa</p>
 </header>
 
+<!-- PEMUTAR LAGU -->
+<div style="display:flex; align-items:center; gap:14px; width:90%; max-width:340px; margin:0 auto 45px; padding:14px; background:#fff; border:1px solid #f4dce7; border-radius:20px; box-shadow:0 10px 30px #d6a8bc44;">
+  <div id="piringan" style="width:56px; height:56px; flex:none; border-radius:50%; background:#755263; border:6px solid #e7a5c0; color:#fff; display:flex; align-items:center; justify-content:center;">♪</div>
+  <div style="flex:1;">
+    <div style="font-family:'Playfair Display',serif; color:#bd7195;">Jatuh Suka</div>
+    <div style="font-size:12px; color:#a88b9a;">Tulus</div>
+    <progress id="garis" value="0" max="100" style="width:100%; height:6px; accent-color:#c76d96;"></progress>
+  </div>
+  <button id="tombol" style="width:44px; height:44px; padding:0; flex:none;">▶</button>
+</div>
+<audio id="lagu" src="tulus.mp3" loop></audio>
+<script>
+const lagu = document.getElementById('lagu');
+const tombol = document.getElementById('tombol');
+const putar = document.getElementById('piringan').animate(
+  [{transform:'rotate(0deg)'}, {transform:'rotate(360deg)'}],
+  {duration:4000, iterations:Infinity});
+putar.pause();
+tombol.onclick = () => lagu.paused ? lagu.play() : lagu.pause();
+lagu.onplay = () => { tombol.textContent = '❚❚'; putar.play(); };
+lagu.onpause = () => { tombol.textContent = '▶'; putar.pause(); };
+lagu.ontimeupdate = () => document.getElementById('garis').value = lagu.currentTime / lagu.duration * 100 || 0;
+</script>
+    
 <!-- FOTO UTAMA -->
 <section class="photo-section">
     <div class="photo-frame">
