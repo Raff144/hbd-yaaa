@@ -474,37 +474,31 @@ lagu.ontimeupdate = () => document.getElementById('garis').value = lagu.currentT
 
     <!-- HIASAN -->
 <style>
-.gugur, .kupu { position:fixed; pointer-events:none; z-index:5; }
-.gugur { top:-40px; animation:gugur linear infinite; }
-.kupu { font-size:26px; animation:terbang ease-in-out infinite alternate; }
-.taman { font-size:30px; text-align:center; white-space:nowrap; overflow:hidden; }
-@keyframes gugur { to { transform:translate(40px,110vh) rotate(360deg); } }
-@keyframes terbang { to { transform:translate(50px,-90px) rotate(15deg); } }
+body { position:relative; }
+.hias { position:absolute; pointer-events:none; font-size:24px; opacity:.8; }
 </style>
 <script>
-function hias(kelas, isi, gaya) {
+[['🌸',4,3],['🦋',86,6],['🌷',3,27],['🦋',87,45],['🌸',88,66],['🍃',3,82]].forEach(([isi, x, y]) => {
   const e = document.createElement('div');
-  e.className = kelas;
+  e.className = 'hias';
   e.textContent = isi;
-  Object.assign(e.style, gaya);
+  e.style.left = x + '%';
+  e.style.top = y + '%';
   document.body.appendChild(e);
-}
-for (let i = 0; i < 14; i++) {
-  hias('gugur', ['🌸','🌷','✨','🍃','💮'][i % 5], {
-    left: Math.random() * 90 + '%',
-    fontSize: 12 + Math.random() * 10 + 'px',
-    opacity: 0.7,
-    animationDuration: 8 + Math.random() * 8 + 's',
-    animationDelay: -Math.random() * 16 + 's'
-  });
-}
-[['4%','35%'], ['80%','55%'], ['8%','80%']].forEach(([x, y], i) =>
-  hias('kupu', '🦋', { left: x, top: y, animationDuration: 4 + i + 's' }));
-
-const taman = document.createElement('div');
-taman.className = 'taman';
-taman.textContent = '🌳🌷🌸🌼🌳🌻🌺🌳';
-document.querySelector('footer').before(taman);
+});
+document.querySelector('footer').insertAdjacentHTML('beforebegin', `
+<svg viewBox="0 0 360 120" width="100%" style="display:block; max-width:700px; margin:auto">
+<path d="M0 85Q90 55 180 85T360 80V120H0Z" fill="#d8ecd0"/>
+<path d="M50 100V62M312 98V58" stroke="#9b7280" stroke-width="7" stroke-linecap="round"/>
+<g fill="#f4b6cf"><circle cx="50" cy="46" r="24"/><circle cx="32" cy="60" r="16"/><circle cx="68" cy="60" r="16"/><circle cx="312" cy="42" r="24"/><circle cx="294" cy="56" r="16"/><circle cx="330" cy="56" r="16"/></g>
+<path d="M0 100Q90 82 180 100T360 96V120H0Z" fill="#c3e0bb"/>
+<path d="M110 108V90M145 112V96M180 108V88M215 112V96M250 108V90" stroke="#7fae78" stroke-width="2"/>
+<g stroke-linecap="round" fill="none">
+<path stroke="#e88fb4" stroke-width="14" d="M110 90h.1M180 88h.1M250 90h.1"/>
+<path stroke="#b99cdb" stroke-width="12" d="M145 96h.1M215 96h.1"/>
+<path stroke="#fff3b0" stroke-width="5" d="M110 90h.1M145 96h.1M180 88h.1M215 96h.1M250 90h.1"/>
+</g>
+</svg>`);
 </script>
     
 </body>
